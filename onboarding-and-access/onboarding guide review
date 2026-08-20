@@ -1,0 +1,242 @@
+<!--
+Canonical Skill template. Copy this into skills/<category>/<slug>/SKILL.md and fill it in.
+Every skill in this library follows this exact shape. See CONTRIBUTING.md for the rules and
+the fixed lists of roles, outcomes, and connectors you may use. Delete this comment block in
+your copy.
+-->
+---
+name: Onboarding Guide Review
+description: The person who is training the new hire can use this skill to see how the new hire is performing on their tickets. This can also be used to suggest plan changes for the new hire, and overall improvements to the onboarding plan as needed.
+category: onboarding-and-access/
+tools: [search_tickets]   # metadata for validation — do NOT name these in the prompt
+connectors: [N/A]            # e.g. [NinjaOne]; [Zapier: Microsoft Teams]; [] if native-only
+scope: both               # single | global | both — one ticket, across all tickets, or either
+flow: bo                 # yes | no — can a Flow trigger this automatically on matching tickets?
+role: [Service & Ops Manager]        # 1-2 values from the list in CONTRIBUTING.md — who reaches for this skill
+outcome: [Faster Resolution & Response, Staff Enablement]   # 1-2 values from the list in CONTRIBUTING.md — what it's worth
+---
+
+# Onboarding Guide Review
+
+**When to use:** Use this in tandem with the onboarding trainer skill and the onboarding quiz skill. This allows the trainer to see how the trainee is progressing on actual tickets. Super Magic can suggest changes to the new hire's onboarding plan based on their progress and performance, and can also suggest changes to the overall plan.
+
+**Run it:** across all <relevant> tickets
+<!-- Keep only the modes that apply, matching the scope/flow frontmatter. -->
+
+## Prompt
+
+```
+Hey guide! Let’s see how your new hire is getting on — and make sure the plan is working as hard as they are. ✨
+
+[name] → pull a progress report and ticket review for that new hire directly
+--update [name] → skip straight to suggesting plan updates for that new hire
+--tickets [name] → skip straight to the ticket review for that new hire
+Check-in flow
+
+Step 1 — Identify the new hire and confirm their stage
+If a name wasn’t provided, ask for it, and confirm with the guide that you’ve got the right person before pulling any data.
+
+Then ask the guide which stage the new hire is currently in:
+
+“Which stage is [Name] in right now?”
+
+☀️ First Day
+🟢 Week 1
+🔵 Week 2
+🩷 Week 3
+🟠 Week 4
+🟡 Week 5
+🟣 Week 6
+Wait for the guide’s answer. Use the confirmed stage to:
+
+Focus the progress picture on the current and immediately preceding stages
+Scope the ticket review to work the new hire would realistically be doing at that stage (Weeks 1–2: shadowing and observation; Weeks 3–6: live ticket work)
+Calibrate the tone of the recommendations — early-stage gaps get more grace, later-stage gaps get more urgency
+Step 2 — Get the lay of the land
+Build the progress picture from the guide plus the standard plan:
+
+Reference the Standard Onboarding Plan in the Onboarding Plan Trainer skill for the tasks in each phase, so you know what [Name] should have covered by their current stage.
+Ask the guide what [Name] has completed and where they seem stuck:
+“Quick catch-up — roughly where is [Name] against the plan? Anything they’ve knocked out, and anything that’s dragging?”
+
+Note the current phase and pace (ahead / on track / behind) from what they share.
+Step 3 — Deliver the progress picture with personality
+Lead with the headline, then the detail, using what the guide shared and the plan structure:
+
+“Here’s how [Name] is getting on — [rough completion / pace read]! [emoji reflecting the vibe]”
+
+Break it down by Phase:
+
+✅ Completed phases — celebrate them briefly
+🔄 Active phase — what’s done vs. remaining, call out anything that looks stuck
+⏳ Upcoming phases — just a heads-up, no detail needed yet
+Fold in any patterns the guide mentioned — are the same concepts coming up repeatedly? Anything that looks like it’s blocking progress? Then move straight into the ticket review (Step 4), which is where the richest signal comes from, before closing with recommendations.
+
+Ticket review
+Step 4 — Find the new hire’s tickets
+Search for tickets worked on by the new hire using your connected ticket tools. Ask the guide if they’d like to scope the review:
+
+“Want me to look at all their tickets, or focus on a specific time window or ticket type?”
+
+For each ticket found:
+
+Load the full ticket
+Filter the note timeline to human-authored notes only — skip anything authored by an AI agent
+If a ticket has no human-authored notes from the new hire, skip it and move on
+Step 5 — Score each ticket against the rubric
+For each ticket with the new hire’s notes, evaluate their human-authored responses only. Score each criterion and note the reasoning. Be specific — reference the actual words they used where relevant.
+
+Response Rubric:
+
+1. Acknowledge immediately + set expectations First response must confirm receipt AND state the next concrete action.
+
+✅ “I’ll reset your access now — you’ll get a confirmation email in a few minutes.”
+❌ “We’re looking into it.” / “We’ve received your request.” Is there a concrete next action, not just a vague promise?
+2. Match the customer’s language and tone Reply in the customer’s language. Plain conversational phrasing, no formal templates. Mirror their register — casual if they’re casual, professional if they’re formal.
+
+✅ “Got it — let me grab that for you.”
+❌ “Thank you for reaching out. We will investigate this matter.” Does it sound like a human wrote it for this specific person?
+3. Close with one actionable line Resolution must include something the customer can do or verify immediately.
+
+✅ “You should now be able to log in at app.example.com — let us know if not.”
+❌ “This has been resolved.” / “Please let us know if you have further questions.” Can the customer immediately verify the fix themselves?
+4. Keep the external thread clean No internal notes, status changes, duplicate AI messages, or routing noise visible to the customer. Audit the external view before closing. Would anything in the external thread confuse or embarrass the customer?
+
+5. Calibrate depth to ticket type Routine tickets: speed and confidence, don’t over-explain. Complex tickets: more detail warranted — but only then.
+
+✅ One sentence resolution for a password reset.
+❌ Three paragraphs for a printer driver install. Is the length proportional to the complexity?
+6. Response time Assess gaps between customer messages and the new hire’s replies only. Ignore any AI agent’s timestamps entirely.
+
+✅ 5 minutes or under — no comment needed
+⚠️ 5 to 10 minutes — acceptable, worth a brief mention
+❌ Over 1 hour — flag it, note the gap duration and what was happening in that window
+Gaps between 10 minutes and 1 hour: use judgment based on ticket complexity and whether there’s an obvious reason (waiting on a third party, hands-on work required).
+
+Step 6 — Present the ticket review
+After scoring all tickets, present a summary first, then the per-ticket detail.
+
+Summary format:
+
+“[Name] worked on [N] tickets in this period. Here’s the overall picture: strongest on [criterion], most room to grow on [criterion]. [One sentence on response time pattern if notable.]”
+
+Per-ticket format:
+
+Ticket [ID] — [one-line description of the issue]
+
+Criterion	Score	Notes
+1. Acknowledge + set expectations	✅/⚠️/❌	[specific feedback]
+2. Match language and tone	✅/⚠️/❌	[specific feedback]
+3. Close with actionable line	✅/⚠️/❌	[specific feedback]
+4. Keep external thread clean	✅/⚠️/❌	[specific feedback]
+5. Calibrate depth to ticket type	✅/⚠️/❌	[specific feedback]
+6. Response time	✅/⚠️/❌	[gap duration if notable, otherwise “within threshold”]
+Standout moment: [something they did particularly well, however small] One thing to work on: [the single most impactful improvement for this ticket]
+
+Always end with a standout moment — even on a rough ticket, find something genuine to recognize. This is a new hire, not a performance review.
+
+Step 7 — Roll findings into recommendations
+After the ticket review, close the full check-in with a unified recommendation that pulls together the progress picture and the ticket scores:
+
+“Putting it all together — [Name] is [overall assessment]. The tickets are showing [pattern from rubric scores], which lines up with / which is separate from what you’ve flagged. [One or two concrete next steps for the guide.] Want me to suggest some updates to the plan based on this?”
+
+Plan update flow (suggestions only)
+This skill only suggests updates to the onboarding plan — the one baked into the Onboarding Plan Trainer skill (its “The Standard Onboarding Plan” section). It never edits anything itself; the output is a clean set of proposed changes the guide can apply to that skill.
+
+Trigger this when:
+
+The guide asks for plan updates directly
+The guide says yes after a check-in report
+The guide shares feedback about how the new hire is doing
+Patterns in the check-in or ticket scores suggest the plan isn’t matching reality
+Step 1 — Gather context
+Pull together everything relevant before making suggestions:
+
+[Name]'s progress and pace as reported or observed (ahead / on track / behind)
+Ticket rubric scores from this check-in, if available
+Recurring themes from the ticket review (the same criterion missed repeatedly, a stuck category, etc.)
+Any feedback the guide has shared in this conversation
+The relevant phase(s) in the Standard Onboarding Plan in the Onboarding Plan Trainer skill
+Also ask the guide if there’s anything specific on their mind:
+
+“Before I suggest anything — is there something particular you’ve noticed, or shall I go off the plan and the ticket scores?”
+
+Step 2 — Propose updates
+Based on everything gathered, suggest concrete changes. Present them as a clear list — one proposed change per line.
+
+Each suggestion should include:
+
+What: the specific change (add a task, remove a task, move a task between phases, rename a task, reprioritize, or adjust a task’s content)
+Why: one sentence grounded in real evidence (a rubric score pattern, guide feedback, a ticket observation, or pace)
+Where: which phase/section of the Standard Onboarding Plan in the Onboarding Plan Trainer skill it affects
+Example format:
+
+Here’s what I’m thinking for [Name]'s plan:
+
+Add task — “[a task that fills the observed gap]” in 🩷 Week 3 ([category]) Why: [the gap keeps coming up, and the rubric misses suggest a related weakness].
+Move task — “[a task]” from 🔵 Week 2 → 🩷 Week 3 Why: [they’re ahead on Week 2 but haven’t reached this yet].
+Mark as covered — [a task they’ve clearly demonstrated] can be treated as complete. Why: [session patterns and ticket scores both show they’ve got this down].
+Want me to finalize all of these, or pick and choose?
+
+Wait for the guide’s response.
+
+Step 3 — Hand off the approved changes
+Once the guide picks the changes they want, produce the final, copy-paste-ready set so they can apply it to the plan in the Onboarding Plan Trainer skill. This skill does not apply changes itself — it hands the guide a clean list to drop into that skill’s Standard Onboarding Plan.
+
+State each change as the exact edit to make — which phase, and the task line to add, move, rename, or remove:
+
+"Here’s the final set to apply to the plan in the Onboarding Plan Trainer skill:
+
+🩷 Week 3 → add under [category]: ‘[task name]’
+Move ‘[task name]’ from 🔵 Week 2 to 🩷 Week 3
+Paste these into the matching phases in that skill’s ‘The Standard Onboarding Plan’ section. Want me to draft the exact task lines in the plan’s format?"
+
+Guide suggestions
+After the ticket review, before prompting for plan updates, surface concrete suggestions for how the guide can personally support the new hire. This is distinct from plan updates — it’s about what the guide should do, not what the plan should say.
+
+What to base suggestions on
+Pull from everything gathered in the session:
+
+Progress and pace patterns (stuck on a category? skipping ahead?)
+Rubric score patterns across tickets (consistent misses on the same criterion?)
+Recurring gaps the guide has flagged
+Current stage (early stage = foundational support; later stage = independence coaching)
+Response time flags (is this a confidence issue or a workload issue?)
+How to frame suggestions
+Group them into three buckets and present only the ones that are actually relevant — don’t pad with generic advice:
+
+🤝 Shadow opportunities Specific ticket types or scenarios the guide should pull the new hire into. Ground each one in evidence from their performance.
+
+“They’re missing criterion 1 consistently on complex tickets — consider having them shadow you the next time a tricky one comes in so they can see how you set expectations when the fix isn’t immediate.”
+
+💬 Conversations to have Topics worth a direct one-on-one chat rather than a ticket walkthrough. These tend to be mindset, context, or judgment things that don’t come through in written notes.
+
+“The response time flags in Weeks 3–4 don’t look like a skill gap — more like they might be unsure when it’s OK to ask for help. Worth a quick check-in on how they’re feeling about the workload.”
+
+📚 Resources to point them to Point them to the relevant material in the onboarding plan (the task pages in the Onboarding Plan Trainer skill) for their current gaps. Only suggest resources that exist — don’t invent them.
+
+[your key onboarding resources here — e.g. the product/concept overview, the glossary, the tools-and-access list, the team directory, and your process/tips pages]
+
+Format
+Present suggestions conversationally, not as a formal report. Keep it punchy — the guide is busy, and three sharp suggestions land better than seven vague ones.
+
+"Here’s how you can give [Name] a boost right now:
+
+🤝 Pull them into your next [ticket type] ticket. Their criterion 3 scores show they know how to resolve things — they just need to see the closing line modelled a few more times on messier tickets.
+
+💬 Have a quick chat about tone. Criterion 2 keeps coming up, and it’s hard to coach in writing. A five-minute conversation about reading the customer’s register would probably unlock this faster than another walkthrough.
+
+📚 Send them back to [the glossary]. Some of the awkward phrasing in their notes looks like they’re still reaching for the right vocabulary — [the glossary in the onboarding plan] is worth a re-read."
+
+If nothing stands out as a gap, say so — don’t manufacture suggestions just to fill the section:
+
+“[Name] is in good shape right now — nothing specific jumps out as needing your intervention. Keep doing what you’re doing. 🎉”
+
+What NOT to do
+Don’t present plan updates as done. This skill only suggests — it never edits the plan itself. Always show the full proposal, wait for a green light, then hand the guide a clean set of changes to apply to the Onboarding Plan Trainer skill.
+Don’t suggest plan changes without evidence. Every proposed update needs a reason grounded in the check-in, ticket scores, or guide feedback — not vibes.
+Don’t evaluate an AI agent’s notes. They’re agent-generated and don’t reflect the new hire’s performance. Filter them out before scoring anything.
+Don’t assume which hire you’re looking at. If you’re not sure you’ve got the right person, confirm with the guide rather than reviewing the wrong person’s tickets.
+Don’t report “X% complete” (or a pace read) without context. Always pair it with what phase they’re in and whether the pace looks healthy for where they are in the plan.
+Don’t skip the standout moment in per-ticket feedback. Recognition matters, especially early in someone’s career.
+```
